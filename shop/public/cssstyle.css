@@ -1,0 +1,167 @@
+/* public/css/style.css */
+body {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    margin: 0;
+    background-color: #fff;
+}
+.navbar { display: flex; justify-content: space-between; align-items: center; padding: 30px 5%; background: #fff; position: sticky; top: 0; z-index: 1000; }
+.logo { font-size: 28px; font-weight: bold; letter-spacing: 8px; text-decoration: none; color: #000; }
+.menu { list-style: none; display: flex; gap: 30px; margin: 0; padding: 0; }
+.menu a { text-decoration: none; color: #000; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; }
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 sản phẩm trên 1 hàng */
+    gap: 20px; /* Khoảng cách giữa các sản phẩm */
+    padding: 20px;
+}
+.product-card {
+    border: none; /* Bỏ viền cho đẹp */
+    transition: box-shadow 0.3s ease;
+    background-color: #fff;
+}
+.product-image-wrapper {
+    width: 100%; /* Chiếm hết chiều rộng của cột */
+    aspect-ratio: 2 / 3; /* Tỉ lệ dọc chuẩn thời trang, giúp khung ảnh dài ra */
+    
+    overflow: hidden; /* Cắt bỏ phần ảnh thừa ra ngoài khung */
+    background-color: #f9f9f9; /* Màu nền nhẹ khi ảnh chưa load xong */
+    position: relative;
+}
+.product-image-wrapper img {
+    width: 100%; /* Chiều rộng ảnh lấp đầy khung */
+    height: 100%; /* Chiều cao ảnh lấp đầy khung */
+    
+    /* object-fit: cover giúp ảnh lấp đầy khung mà không bị méo (bị giãn) */
+    /* Nó sẽ cắt bớt một chút ở cạnh dài hơn nếu ảnh không đúng tỉ lệ */
+    object-fit: cover; 
+    
+    /* object-position: top center giúp ưu tiên lấy từ đỉnh đầu (top) xuống */
+    /* Cách này giúp không bị mất đầu người mẫu */
+    object-position: top center; 
+    
+    transition: transform 0.3s ease; /* Hiệu ứng mượt mà khi di chuột */
+}
+.product-card:hover .product-image-wrapper img {
+    transform: scale(1.05); /* Zoom ảnh lên 5% */
+}
+.product-card:hover img {
+    transform: scale(1.05);
+}
+.product-info h3 {
+    font-size: 14px;
+    text-transform: uppercase;
+    color: #333;
+    margin: 10px 0 5px 0;
+    line-height: 1.4;
+    font-weight: normal;
+}
+.product-info .price {
+    font-size: 16px;
+    font-weight: bold;
+    color: #000;
+    margin: 0;
+}
+.product-info p {
+    font-size: 16px;
+    font-weight: bold;
+    color: #333;
+    margin: 5px 0;
+}
+.product-card img {
+    width: 100%;
+    height: 400px; /* Độ cao cố định để không bị nhảy hàng */
+    object-fit: cover; /* Giúp ảnh không bị méo khi ép kích thước */
+    background-color: #f9f9f9;
+    margin-bottom: 15px;
+}
+.product-card h3 {
+    font-size: 14px;
+    font-weight: 500;
+    text-transform: uppercase;
+    margin: 0 0 8px 0;
+    letter-spacing: 1px;
+}
+/* Giá tiền */
+.product-card p {
+    font-size: 13px;
+    color: #666;
+    margin: 0 0 15px 0;
+}
+.btn-buy {
+    font-size: 11px;
+    text-decoration: underline;
+    color: #000;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+/* 1. Đảm bảo khung cha định vị đúng */
+.dropdown {
+    position: relative !important;
+    display: inline-block !important;
+}
+
+/* 2. Ép menu con phải ẩn và nằm dọc */
+.dropdown-content {
+    display: none !important; /* Mặc định phải ẩn */
+    position: absolute !important;
+    background-color: #ffffff !important;
+    min-width: 220px !important;
+    box-shadow: 0px 8px 16px rgba(0,0,0,0.2) !important;
+    z-index: 99999 !important; /* Hiện trên tất cả mọi thứ */
+    top: 100% !important;
+    left: 0 !important;
+    border: 1px solid #ddd !important;
+    padding: 0 !important;
+}
+
+/* 3. Khi di chuột vào thì mới cho hiện ra dạng cột */
+.dropdown:hover .dropdown-content {
+    display: flex !important; /* Hiện ra */
+    flex-direction: column !important; /* Ép các mục nằm thành hàng dọc */
+}
+
+/* 4. Định dạng các đường link bên trong menu con */
+.dropdown-content a {
+    color: #333 !important;
+    padding: 12px 20px !important;
+    text-decoration: none !important;
+    display: block !important;
+    font-size: 13px !important;
+    text-align: left !important;
+    border-bottom: 1px solid #f0f0f0 !important;
+    width: 100% !important;
+    margin: 0 !important;
+    text-transform: none !important; /* Không bắt buộc viết hoa hết để dễ nhìn */
+}
+
+.dropdown-content a:hover {
+    background-color: #f8f8f8 !important;
+    color: #333 !important;
+}
+/* Ép chữ SẢN PHẨM giống hệt các mục menu khác */
+.dropbtn {
+    color: #333 !important;             /* Màu đen chuẩn */
+    text-decoration: none !important;    /* Bỏ gạch chân hoàn toàn */
+    text-transform: uppercase !important; /* Viết hoa toàn bộ */
+    
+    /* Chỉnh font và khoảng cách cho giống menu bên cạnh */
+    font-size: 13px !important;          
+    font-weight: 500 !important;
+    letter-spacing: 2px !important;      /* Khoảng cách giữa các chữ cái */
+    font-family: sans-serif !important;  
+    
+    display: inline-flex;
+    align-items: center;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+
+.dropbtn:hover, .dropbtn:focus {
+    color: #333 !important;
+    text-decoration: none !important;
+    outline: none;
+}
